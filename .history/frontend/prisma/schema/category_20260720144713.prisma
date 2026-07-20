@@ -1,0 +1,17 @@
+model Category {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @db.VarChar(255)
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("categories")
+}
+
+
+
+model VendorsCategory {
+  id String @id @default(uuid(7))
+  vendorId String
+  categoryId String
+  vendors Vendors @relation(fields:[vendorId], references:[id], onDelete: Cascade)
+}

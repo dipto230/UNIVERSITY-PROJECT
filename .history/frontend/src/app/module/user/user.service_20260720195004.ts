@@ -1,0 +1,17 @@
+import { Category } from "../../../generated/prisma/client";
+import { prisma } from "../../lib/prisma";
+import { ICreateVendorPayload } from "./user.interface";
+
+const createVendor = async (payload: ICreateVendorPayload) => {
+    const categories: Category[] = [];
+    for (const categoryId of payload.category) {
+        const category = await prisma.category.findUnique({
+            where: {
+                id: categoryId
+            }
+        })
+        if (!category) {
+            throw new Error(``)
+        }
+    }
+}

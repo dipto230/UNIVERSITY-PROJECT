@@ -1,0 +1,20 @@
+enum Role {
+    
+ CUSTOMER
+    ADMIN
+    SUPER_ADMIN
+    VENDOR
+}
+
+enum UserStatus {
+    BLOCKED
+    DELETED
+    ACTIVE
+}
+
+enum VendorStatus {
+  PENDING
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}

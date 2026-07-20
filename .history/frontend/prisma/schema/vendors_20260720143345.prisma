@@ -1,0 +1,16 @@
+model Vendors {
+    id String @id @default(uuid(7))
+    name String 
+    email String @unique
+    profilePhoto String?
+    contactNumber String?
+    address String?
+    isDeleted Boolean @default(false)
+    deletedAt DateTime?
+    company_name String @unique
+    trade_license_number String @unique
+    
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+}

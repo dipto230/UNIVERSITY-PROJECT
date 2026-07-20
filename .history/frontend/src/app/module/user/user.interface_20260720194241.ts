@@ -1,0 +1,81 @@
+/*
+id                     String    @id @default(uuid())
+  name                   String
+  email                  String    @unique
+  profilePhoto           String?
+  contactNumber          String?
+  alternateContactNumber String?
+  address                String?
+  city                   String?
+  state                  String?
+  postalCode             String?
+  country                String?
+
+  companyName            String    @unique
+  tradeLicenseNumber     String    @unique
+  nidNumber              String    @unique
+  tinNumber              String?   @unique 
+  vatRegistrationNumber  String?   @unique
+
+  website                String?
+  businessType           String?   
+  status                 VendorStatus @default(PENDING)
+
+  bankName               String?
+  bankAccountNumber      String?
+  bankBranch             String?
+  mobileBankingNumber    String?
+
+  notes                  String?
+    categories VendorsCategory[]
+
+  isDeleted              Boolean   @default(false)
+  deletedAt              DateTime?
+
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  userId String @unique
+  user User @relation(fields:[userId], references:[id], onDelete: Cascade, onUpdate: Cascade)
+  @@index([email], name: "idx_vendor_email")
+  @@index([companyName], name: "idx_vendor_company_name")
+  @@index([isDeleted], name: "idx_vendor_is_deleted")
+  @@map("vendors")
+*/
+
+
+
+
+
+
+export interface ICreateVendorPayload {
+    password: string;
+    vendor: {
+        name: string;
+        email: string;
+        profilePhoto: string;
+        contactNumber: string;
+        alternateContactNumber: string;
+        address: string;
+        city: string;
+        state: string;
+        postalCode: string;
+        country: string;
+        companyName: string;
+        tradeLicenseNumber: string;
+        nidNumber: string;
+        tinNumber: string;
+        vatRegistrationNumber: string;
+        website: string;
+        businessType: string;
+        status: string;
+        bankName: string;
+        bankAccountNumber: string;
+        bankBranch: string;
+        mobileBankingNumber: string;
+        notes: string;
+
+
+    }
+    ca
+}

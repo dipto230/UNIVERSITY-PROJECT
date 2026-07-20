@@ -1,0 +1,35 @@
+import { Category, Role } from "../../../generated/prisma/client";
+import { auth } from "../../lib/auth";
+import { prisma } from "../../lib/prisma";
+import { ICreateVendorPayload } from "./user.interface";
+
+const createVendor = async (payload: ICreateVendorPayload) => {
+    const categories: Category[] = [];
+    for (const categoryId of payload.category) {
+        const category = await prisma.category.findUnique({
+            where: {
+                id: categoryId
+            }
+        })
+        if (!category) {
+            throw new Error(`category with id ${categoryId} not found`)
+        }
+        categories.push(category);
+    }
+    const userExists = await prisma.user.findUnique({
+        where: {
+            email: payload.vendor.email
+        }
+    })
+    if (userExists) {
+        throw new Error("User with this email already exists");
+    }
+    const userData = await auth.api.signUpEmail({
+        body: {
+            email: payload.vendor.email,
+            password: payload.password,
+            role: Role.VENDOR,
+            name:payload.
+        }
+    })
+}

@@ -1,0 +1,5 @@
+model Vendors {
+    id String @id @default(uuid(7))
+    name String 
+    email 
+}

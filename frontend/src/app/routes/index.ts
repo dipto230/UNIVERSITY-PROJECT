@@ -8,6 +8,6 @@ const router = Router()
 
 router.use('/auth', AuthRoutes)
 router.use('/categories', CategoryRoutes)
-router.use("/vendors", UserRoute)
+router.use("/users", UserRoute)
 
 export const IndexRoutes = router

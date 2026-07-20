@@ -1,0 +1,46 @@
+model Vendors {
+  id                     String    @id @default(uuid())
+  name                   String
+  email                  String    @unique
+  profilePhoto           String?
+  contactNumber          String?
+  alternateContactNumber String?
+  address                String?
+  city                   String?
+  state                  String?
+  postalCode             String?
+  country                String?
+
+  companyName            String    @unique
+  tradeLicenseNumber     String    @unique
+  nidNumber              String    @unique
+  tinNumber              String?   @unique // Tax Identification Number
+  vatRegistrationNumber  String?   @unique
+
+  website                String?
+  businessType           String?   // Wholesaler, Manufacturer, Distributor
+  status                 VendorStatus @default(PENDING)
+
+  bankName               String?
+  bankAccountNumber      String?
+  bankBranch             String?
+  mobileBankingNumber    String?
+
+  notes                  String?
+
+  isDeleted              Boolean   @default(false)
+  deletedAt              DateTime?
+
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  products               Product[]
+  purchases              Purchase[]
+}
+
+enum VendorStatus {
+  PENDING
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
