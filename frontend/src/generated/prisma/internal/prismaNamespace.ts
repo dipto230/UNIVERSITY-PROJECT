@@ -389,7 +389,9 @@ export const ModelName = {
   Account: 'Account',
   Verification: 'Verification',
   Category: 'Category',
-  Customer: 'Customer'
+  VendorsCategory: 'VendorsCategory',
+  Customer: 'Customer',
+  Vendors: 'Vendors'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -405,7 +407,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "category" | "customer"
+    modelProps: "user" | "session" | "account" | "verification" | "category" | "vendorsCategory" | "customer" | "vendors"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -779,6 +781,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    VendorsCategory: {
+      payload: Prisma.$VendorsCategoryPayload<ExtArgs>
+      fields: Prisma.VendorsCategoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VendorsCategoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsCategoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VendorsCategoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsCategoryPayload>
+        }
+        findFirst: {
+          args: Prisma.VendorsCategoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsCategoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VendorsCategoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsCategoryPayload>
+        }
+        findMany: {
+          args: Prisma.VendorsCategoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsCategoryPayload>[]
+        }
+        create: {
+          args: Prisma.VendorsCategoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsCategoryPayload>
+        }
+        createMany: {
+          args: Prisma.VendorsCategoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.VendorsCategoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsCategoryPayload>[]
+        }
+        delete: {
+          args: Prisma.VendorsCategoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsCategoryPayload>
+        }
+        update: {
+          args: Prisma.VendorsCategoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsCategoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.VendorsCategoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VendorsCategoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.VendorsCategoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsCategoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.VendorsCategoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsCategoryPayload>
+        }
+        aggregate: {
+          args: Prisma.VendorsCategoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVendorsCategory>
+        }
+        groupBy: {
+          args: Prisma.VendorsCategoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VendorsCategoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VendorsCategoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VendorsCategoryCountAggregateOutputType> | number
+        }
+      }
+    }
     Customer: {
       payload: Prisma.$CustomerPayload<ExtArgs>
       fields: Prisma.CustomerFieldRefs
@@ -850,6 +926,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CustomerCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CustomerCountAggregateOutputType> | number
+        }
+      }
+    }
+    Vendors: {
+      payload: Prisma.$VendorsPayload<ExtArgs>
+      fields: Prisma.VendorsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.VendorsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.VendorsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsPayload>
+        }
+        findFirst: {
+          args: Prisma.VendorsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.VendorsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsPayload>
+        }
+        findMany: {
+          args: Prisma.VendorsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsPayload>[]
+        }
+        create: {
+          args: Prisma.VendorsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsPayload>
+        }
+        createMany: {
+          args: Prisma.VendorsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.VendorsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsPayload>[]
+        }
+        delete: {
+          args: Prisma.VendorsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsPayload>
+        }
+        update: {
+          args: Prisma.VendorsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsPayload>
+        }
+        deleteMany: {
+          args: Prisma.VendorsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.VendorsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.VendorsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsPayload>[]
+        }
+        upsert: {
+          args: Prisma.VendorsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$VendorsPayload>
+        }
+        aggregate: {
+          args: Prisma.VendorsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateVendors>
+        }
+        groupBy: {
+          args: Prisma.VendorsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VendorsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.VendorsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.VendorsCountAggregateOutputType> | number
         }
       }
     }
@@ -965,6 +1115,15 @@ export const CategoryScalarFieldEnum = {
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
 
 
+export const VendorsCategoryScalarFieldEnum = {
+  id: 'id',
+  vendorId: 'vendorId',
+  categoryId: 'categoryId'
+} as const
+
+export type VendorsCategoryScalarFieldEnum = (typeof VendorsCategoryScalarFieldEnum)[keyof typeof VendorsCategoryScalarFieldEnum]
+
+
 export const CustomerScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -983,6 +1142,41 @@ export const CustomerScalarFieldEnum = {
 } as const
 
 export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
+export const VendorsScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  profilePhoto: 'profilePhoto',
+  contactNumber: 'contactNumber',
+  alternateContactNumber: 'alternateContactNumber',
+  address: 'address',
+  city: 'city',
+  state: 'state',
+  postalCode: 'postalCode',
+  country: 'country',
+  companyName: 'companyName',
+  tradeLicenseNumber: 'tradeLicenseNumber',
+  nidNumber: 'nidNumber',
+  tinNumber: 'tinNumber',
+  vatRegistrationNumber: 'vatRegistrationNumber',
+  website: 'website',
+  businessType: 'businessType',
+  status: 'status',
+  bankName: 'bankName',
+  bankAccountNumber: 'bankAccountNumber',
+  bankBranch: 'bankBranch',
+  mobileBankingNumber: 'mobileBankingNumber',
+  notes: 'notes',
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  userId: 'userId'
+} as const
+
+export type VendorsScalarFieldEnum = (typeof VendorsScalarFieldEnum)[keyof typeof VendorsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1075,6 +1269,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'VendorStatus'
+ */
+export type EnumVendorStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VendorStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'VendorStatus[]'
+ */
+export type ListEnumVendorStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VendorStatus[]'>
     
 
 
@@ -1206,7 +1414,9 @@ export type GlobalOmitConfig = {
   account?: Prisma.AccountOmit
   verification?: Prisma.VerificationOmit
   category?: Prisma.CategoryOmit
+  vendorsCategory?: Prisma.VendorsCategoryOmit
   customer?: Prisma.CustomerOmit
+  vendors?: Prisma.VendorsOmit
 }
 
 /* Types for Logging */

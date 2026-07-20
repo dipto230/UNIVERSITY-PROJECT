@@ -17,6 +17,7 @@ model User {
   sessions      Session[]
   accounts      Account[]
   customer          Customer ?
+  vendor            Vendors ?
 
   @@unique([email])
   @@map("user")

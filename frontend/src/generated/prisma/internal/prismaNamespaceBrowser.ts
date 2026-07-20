@@ -56,7 +56,9 @@ export const ModelName = {
   Account: 'Account',
   Verification: 'Verification',
   Category: 'Category',
-  Customer: 'Customer'
+  VendorsCategory: 'VendorsCategory',
+  Customer: 'Customer',
+  Vendors: 'Vendors'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -148,6 +150,15 @@ export const CategoryScalarFieldEnum = {
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
 
 
+export const VendorsCategoryScalarFieldEnum = {
+  id: 'id',
+  vendorId: 'vendorId',
+  categoryId: 'categoryId'
+} as const
+
+export type VendorsCategoryScalarFieldEnum = (typeof VendorsCategoryScalarFieldEnum)[keyof typeof VendorsCategoryScalarFieldEnum]
+
+
 export const CustomerScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -166,6 +177,41 @@ export const CustomerScalarFieldEnum = {
 } as const
 
 export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
+export const VendorsScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  profilePhoto: 'profilePhoto',
+  contactNumber: 'contactNumber',
+  alternateContactNumber: 'alternateContactNumber',
+  address: 'address',
+  city: 'city',
+  state: 'state',
+  postalCode: 'postalCode',
+  country: 'country',
+  companyName: 'companyName',
+  tradeLicenseNumber: 'tradeLicenseNumber',
+  nidNumber: 'nidNumber',
+  tinNumber: 'tinNumber',
+  vatRegistrationNumber: 'vatRegistrationNumber',
+  website: 'website',
+  businessType: 'businessType',
+  status: 'status',
+  bankName: 'bankName',
+  bankAccountNumber: 'bankAccountNumber',
+  bankBranch: 'bankBranch',
+  mobileBankingNumber: 'mobileBankingNumber',
+  notes: 'notes',
+  isDeleted: 'isDeleted',
+  deletedAt: 'deletedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  userId: 'userId'
+} as const
+
+export type VendorsScalarFieldEnum = (typeof VendorsScalarFieldEnum)[keyof typeof VendorsScalarFieldEnum]
 
 
 export const SortOrder = {

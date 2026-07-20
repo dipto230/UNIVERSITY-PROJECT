@@ -43,7 +43,17 @@ export type Verification = Prisma.VerificationModel
  */
 export type Category = Prisma.CategoryModel
 /**
+ * Model VendorsCategory
+ * 
+ */
+export type VendorsCategory = Prisma.VendorsCategoryModel
+/**
  * Model Customer
  * 
  */
 export type Customer = Prisma.CustomerModel
+/**
+ * Model Vendors
+ * 
+ */
+export type Vendors = Prisma.VendorsModel

@@ -11,3 +11,10 @@ enum UserStatus {
     DELETED
     ACTIVE
 }
+
+enum VendorStatus {
+  PENDING
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
