@@ -21,7 +21,8 @@ const registerUser = async (payload: IRegisterUserPayload) => {
     if (!data.user) {
         throw new Error("User registration failed");
     }
-    const user = await prisma.$transaction(async (tx) => {
+    try {
+            const user = await prisma.$transaction(async (tx) => {
        const customer = await tx.customer.create({
            data: {
                userId: data.user.id,
@@ -37,6 +38,16 @@ const registerUser = async (payload: IRegisterUserPayload) => {
     return {
         ...data,
         user
+    }
+    } catch (error) {
+        console.log("transaction error:", error)
+        await prisma.user.delete({
+            where: {
+                id:data.user.id
+            }
+        })
+        throw error
+
     }
 }
 

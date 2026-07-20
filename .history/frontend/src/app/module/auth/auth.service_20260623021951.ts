@@ -1,0 +1,30 @@
+import { Role } from "../../../generated/prisma/client";
+import { auth } from "../../lib/auth";
+import { prisma } from "../../lib/prisma";
+
+interface IRegisterUserPayload{
+    name: string;
+    email: string;
+    password: string;
+}
+
+const registerUser = async (payload: IRegisterUserPayload) => {
+    const { name, email, password } = payload;
+    const data = await auth.api.signUpEmail({
+        body: {
+            name,
+            email,
+            password,
+            role: Role.USER
+        }
+    })
+    if (!data.user) {
+        throw new Error("User registration failed");
+    }
+    const user = await prisma.$transaction(arg)
+    return data
+}
+
+export const AuthService = {
+    registerUser
+}

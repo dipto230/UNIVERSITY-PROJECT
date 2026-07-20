@@ -11,6 +11,9 @@ importers:
       better-auth:
         specifier: ^1.6.18
         version: 1.6.18
+      http-status:
+        specifier: ^2.1.0
+        version: 2.1.0
 
 packages:
 
@@ -181,6 +184,10 @@ packages:
   defu@6.1.7:
     resolution: {integrity: sha512-7z22QmUWiQ/2d0KkdYmANbRUVABpZ9SNYyH5vx6PZ+nE5bcC0l7uFvEfHlyld/HcGBFTL536ClDt3DEcSlEJAQ==}
 
+  http-status@2.1.0:
+    resolution: {integrity: sha512-O5kPr7AW7wYd/BBiOezTwnVAnmSNFY+J7hlZD2X5IOxVBetjcHAiTXhzj0gMrnojQlwy+UT1/Y3H3vJ3UlmvLA==}
+    engines: {node: '>= 0.4.0'}
+
   jose@6.2.3:
     resolution: {integrity: sha512-YYVDInQKFJfR/xa3ojUTl8c2KoTwiL1R5Wg9YCydwH0x0B9grbzlg5HC7mMjCtUJjbQ/YnGEZIhI5tCgfTb4Hw==}
 
@@ -295,6 +302,8 @@ snapshots:
       zod: 4.4.3
 
   defu@6.1.7: {}
+
+  http-status@2.1.0: {}
 
   jose@6.2.3: {}
 
