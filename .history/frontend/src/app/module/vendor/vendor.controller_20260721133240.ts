@@ -1,0 +1,14 @@
+import { catchAsync } from "../../shared/catchAsync";
+
+const createVendor =   catchAsync(
+    async (req: Request, res: Response) => {
+        const payload = req.body;
+        const result = await UserService.createVendor(payload);
+        sendResponse(res, {
+            httpStatusCode: status.CREATED,
+            success: true,
+            message: "Vendor Registered Successfully",
+            data: result
+        })
+    }
+)
