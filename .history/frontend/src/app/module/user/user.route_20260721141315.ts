@@ -1,0 +1,16 @@
+import { NextFunction, Request, Response, Router } from "express";
+import { UserController } from "./user.controller";
+import z from "zod";
+
+const createVendorZodSchema = z.object({
+    password: z.string("Password is required").min(6, "Password must be at last 6 characters").max(20, "Password must be at most 20 characters"),
+    vendor: z.object({
+            name:z.string("Name is required").min(5, "Name must be at least 5 characters")
+    })
+
+})
+
+const router = Router()
+
+router.post("/create-vendor",(req:Request, res:Response, next:NextFunction)=>{}, UserController.createVendor)
+export const UserRoute = router

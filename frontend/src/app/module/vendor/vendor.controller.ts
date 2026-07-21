@@ -17,6 +17,7 @@ const getAllVendors =   catchAsync(
         })
     }
 )
+
 export const VendorController = {
     getAllVendors
 }

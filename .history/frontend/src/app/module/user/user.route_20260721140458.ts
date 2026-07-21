@@ -1,0 +1,7 @@
+import { Request, Response, Router } from "express";
+import { UserController } from "./user.controller";
+
+const router = Router()
+
+router.post("/create-vendor",(req:Request, res:Response, )=>{}, UserController.createVendor)
+export const UserRoute = router
