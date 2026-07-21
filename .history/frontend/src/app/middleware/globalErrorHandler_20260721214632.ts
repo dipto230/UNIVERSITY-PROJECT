@@ -1,0 +1,39 @@
+import { NextFunction, Request, Response } from "express";
+import { envVars } from "../../config/env";
+import status from "http-status";
+import z from "zod"
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+
+interface TErrorSources {
+  path: string;
+  message: string;
+}
+export const globalErrorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
+    //   console.log(err);
+    if (envVars.NODE_ENV === 'development') {
+        console.log("Error from Global Error Handler", err);
+  }
+    const errorSource: TErrorSources[] = []
+    let statusCode: number = status.INTERNAL_SERVER_ERROR
+   let  message: string = 'Internal Server Error'
+  if (err instanceof z.ZodError) {
+    statusCode = status.BAD_REQUEST;
+    message = "Zod Validation Error";
+
+    err.issues.forEach(issue => {
+      errorSource.push({
+        path:issue.path.length > 1 ? issue.path.join(" => ") || 
+        message:issue.message
+      })
+    })
+
+  }
+    
+  res.status(statusCode).json({
+    success: false,
+    message: message,
+    error: err.message
+  })
+}
