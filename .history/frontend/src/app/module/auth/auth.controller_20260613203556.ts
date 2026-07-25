@@ -1,3 +1,0 @@
-import { catchAsync } from "../../shared/catchAsync";
-
-const registerUser = catchAsync(fn)
