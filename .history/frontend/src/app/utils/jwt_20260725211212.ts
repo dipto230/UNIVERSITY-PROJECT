@@ -1,0 +1,1 @@
+const createToken = (payload: JwtPayload)

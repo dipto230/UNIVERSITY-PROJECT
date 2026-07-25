@@ -1,9 +1,16 @@
-import { Role } from "../../../generated/prisma/client";
+import status from "http-status";
+import { Role, UserStatus } from "../../../generated/prisma/client";
+import AppError from "../../errorHelpers/AppError";
 import { auth } from "../../lib/auth";
 import { prisma } from "../../lib/prisma";
 
 interface IRegisterUserPayload{
     name: string;
+    email: string;
+    password: string;
+}
+
+interface ILoginUserPayload {
     email: string;
     password: string;
 }
@@ -51,6 +58,25 @@ const registerUser = async (payload: IRegisterUserPayload) => {
     }
 }
 
+const loginUser = async (payload: ILoginUserPayload) => {
+    const { email, password } = payload;
+    const data = await auth.api.signInEmail({
+        body: {
+            email,
+            password,
+        },
+    })
+    if (data.user.status === UserStatus.BLOCKED) {
+        throw new AppError(status.FORBIDDEN, "User is blocked")
+    }
+    if (data.user.isDeleted || data.user.status === UserStatus.DELETED) {
+        throw new AppError(status.NOT_FOUND, "User is Deleted")
+    }
+    
+    return data 
+}
+
 export const AuthService = {
-    registerUser
+    registerUser,
+    loginUser
 }

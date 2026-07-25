@@ -1,0 +1,3 @@
+import { JwtPayload } from "jsonwebtoken";
+
+const createToken = (payload: JwtPayload, secret: string, {expiresIn}: )
