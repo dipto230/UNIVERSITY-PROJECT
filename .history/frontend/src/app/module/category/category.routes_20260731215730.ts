@@ -1,0 +1,22 @@
+import { NextFunction, Request, Response, Router } from "express";
+import { CategoryController } from "./category.controller";
+import { CookieUtils } from "../../utils/cookie";
+
+
+
+const router = Router()
+
+router.post('/', CategoryController.createCategory)
+router.get('/', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const accessToken = CookieUtils.getCookie(req, 'accessToken');
+        if
+    } catch (error) {
+        
+    }
+
+} ,CategoryController.getAllCategories)
+router.delete('/:id', CategoryController.deleteCategory)
+
+
+export const CategoryRoutes = router
