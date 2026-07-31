@@ -16,7 +16,9 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  
   customer          Customer ?
+  admin              Admin?
   vendor            Vendors ?
 
   @@unique([email])

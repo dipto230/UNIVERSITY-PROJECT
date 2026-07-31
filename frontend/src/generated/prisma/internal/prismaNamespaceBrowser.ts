@@ -51,6 +51,11 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  AIDetection: 'AIDetection',
+  MarketComparison: 'MarketComparison',
+  Offer: 'Offer',
+  PriceEstimation: 'PriceEstimation',
+  Admin: 'Admin',
   User: 'User',
   Session: 'Session',
   Account: 'Account',
@@ -58,6 +63,8 @@ export const ModelName = {
   Category: 'Category',
   VendorsCategory: 'VendorsCategory',
   Customer: 'Customer',
+  Product: 'Product',
+  ProductImage: 'ProductImage',
   Vendors: 'Vendors'
 } as const
 
@@ -75,6 +82,79 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const AIDetectionScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  detectedCategory: 'detectedCategory',
+  detectedBrand: 'detectedBrand',
+  detectedModel: 'detectedModel',
+  condition: 'condition',
+  confidenceScore: 'confidenceScore',
+  aiModel: 'aiModel',
+  createdAt: 'createdAt'
+} as const
+
+export type AIDetectionScalarFieldEnum = (typeof AIDetectionScalarFieldEnum)[keyof typeof AIDetectionScalarFieldEnum]
+
+
+export const MarketComparisonScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  platformName: 'platformName',
+  productUrl: 'productUrl',
+  marketPrice: 'marketPrice',
+  createdAt: 'createdAt'
+} as const
+
+export type MarketComparisonScalarFieldEnum = (typeof MarketComparisonScalarFieldEnum)[keyof typeof MarketComparisonScalarFieldEnum]
+
+
+export const OfferScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  vendorId: 'vendorId',
+  offerPrice: 'offerPrice',
+  message: 'message',
+  status: 'status',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OfferScalarFieldEnum = (typeof OfferScalarFieldEnum)[keyof typeof OfferScalarFieldEnum]
+
+
+export const PriceEstimationScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  aiPredictedPrice: 'aiPredictedPrice',
+  averagePrice: 'averagePrice',
+  lowestPrice: 'lowestPrice',
+  highestPrice: 'highestPrice',
+  confidenceScore: 'confidenceScore',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PriceEstimationScalarFieldEnum = (typeof PriceEstimationScalarFieldEnum)[keyof typeof PriceEstimationScalarFieldEnum]
+
+
+export const AdminScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  profilePhoto: 'profilePhoto',
+  contactNumber: 'contactNumber',
+  isDeleted: 'isDeleted',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt',
+  userId: 'userId'
+} as const
+
+export type AdminScalarFieldEnum = (typeof AdminScalarFieldEnum)[keyof typeof AdminScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -177,6 +257,35 @@ export const CustomerScalarFieldEnum = {
 } as const
 
 export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
+export const ProductScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  brand: 'brand',
+  model: 'model',
+  condition: 'condition',
+  quantity: 'quantity',
+  estimatedPrice: 'estimatedPrice',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  vendorId: 'vendorId',
+  categoryId: 'categoryId'
+} as const
+
+export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const ProductImageScalarFieldEnum = {
+  id: 'id',
+  imageUrl: 'imageUrl',
+  createdAt: 'createdAt',
+  productId: 'productId'
+} as const
+
+export type ProductImageScalarFieldEnum = (typeof ProductImageScalarFieldEnum)[keyof typeof ProductImageScalarFieldEnum]
 
 
 export const VendorsScalarFieldEnum = {

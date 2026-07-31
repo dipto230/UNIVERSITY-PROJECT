@@ -27,6 +27,8 @@ model Vendors {
   mobileBankingNumber    String?
 
   notes                  String?
+  products Product[]
+  offers Offer[]
     categories VendorsCategory[]
 
   isDeleted              Boolean   @default(false)

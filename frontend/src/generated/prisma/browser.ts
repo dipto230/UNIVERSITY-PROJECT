@@ -18,6 +18,31 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
+ * Model AIDetection
+ * 
+ */
+export type AIDetection = Prisma.AIDetectionModel
+/**
+ * Model MarketComparison
+ * 
+ */
+export type MarketComparison = Prisma.MarketComparisonModel
+/**
+ * Model Offer
+ * 
+ */
+export type Offer = Prisma.OfferModel
+/**
+ * Model PriceEstimation
+ * 
+ */
+export type PriceEstimation = Prisma.PriceEstimationModel
+/**
+ * Model Admin
+ * 
+ */
+export type Admin = Prisma.AdminModel
+/**
  * Model User
  * 
  */
@@ -52,6 +77,16 @@ export type VendorsCategory = Prisma.VendorsCategoryModel
  * 
  */
 export type Customer = Prisma.CustomerModel
+/**
+ * Model Product
+ * 
+ */
+export type Product = Prisma.ProductModel
+/**
+ * Model ProductImage
+ * 
+ */
+export type ProductImage = Prisma.ProductImageModel
 /**
  * Model Vendors
  * 
