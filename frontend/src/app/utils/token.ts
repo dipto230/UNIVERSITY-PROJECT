@@ -59,7 +59,7 @@ const setBetterAuthSessionCookie = (res: Response, token: string) => {
         sameSite: "none",
         path: '/',
         //maxAge:Number(maxAge)
-           maxAge: 60 * 60 * 60 * 24,
+           maxAge: 60 * 60 * 24 * 1000,
     });
 }
 
