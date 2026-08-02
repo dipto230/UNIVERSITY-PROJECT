@@ -273,11 +273,22 @@ const changePassword = async (payload : IChangePasswordPayload, sessionToken : s
         refreshToken,
     }
 }
+const logoutUser = async (sessionToken : string) => {
+    const result = await auth.api.signOut({
+        headers : new Headers({
+            Authorization : `Bearer ${sessionToken}`
+        })
+    })
+
+    return result;
+}
+
 
 export const AuthService = {
     registerUser,
     loginUser,
     getMe,
     getNewToken,
-    changePassword
+    changePassword,
+    logoutUser
 }

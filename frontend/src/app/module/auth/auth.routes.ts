@@ -8,5 +8,7 @@ router.post("/login", AuthController.loginUser)
 router.get("/me", checkAuth(Role.ADMIN, Role.CUSTOMER, Role.VENDOR, Role.SUPER_ADMIN), AuthController.getMe)
 router.post("/refresh-token", AuthController.getNewToken)
 router.post("/change-password", checkAuth(Role.ADMIN, Role.CUSTOMER, Role.VENDOR), AuthController.changePassword)
+router.post("/logout", checkAuth(Role.ADMIN, Role.CUSTOMER, Role.VENDOR), AuthController.logoutUser)
+
 
 export const AuthRoutes = router;
