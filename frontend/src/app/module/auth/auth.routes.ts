@@ -9,6 +9,7 @@ router.get("/me", checkAuth(Role.ADMIN, Role.CUSTOMER, Role.VENDOR, Role.SUPER_A
 router.post("/refresh-token", AuthController.getNewToken)
 router.post("/change-password", checkAuth(Role.ADMIN, Role.CUSTOMER, Role.VENDOR), AuthController.changePassword)
 router.post("/logout", checkAuth(Role.ADMIN, Role.CUSTOMER, Role.VENDOR), AuthController.logoutUser)
+router.post("/verify-email", AuthController.verifyEmail)
 
 
 export const AuthRoutes = router;
