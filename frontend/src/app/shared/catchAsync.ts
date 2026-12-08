@@ -1,17 +1,22 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { NextFunction, Request, RequestHandler, Response } from "express";
 
-export const catchAsync = (fn: RequestHandler) => {
-    return async (req: Request, res: Response, next: NextFunction) => {
+import type { NextFunction, Request, Response } from "express";
+
+type AsyncController = (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => Promise<unknown>;
+
+export const catchAsync = (fn: AsyncController) => {
+    return async (
+        req: Request,
+        res: Response,
+        next: NextFunction
+    ): Promise<void> => {
         try {
             await fn(req, res, next);
-        } catch (error: any) {
-            console.log(error);
-            res.status(500).json({
-                success: false,
-                message: 'Failed to fetch',
-                error: error.message
-            })
+        } catch (error: unknown) {
+            next(error);
         }
-    }
-}
+    };
+};
